@@ -1,0 +1,305 @@
+﻿vid	kind	name_1597	se_rva	candidate_rva	state	binary_diff_rva	binary_diff_method	address_table_rvas	address_table_sources	pinned_csv_rva	static_evidence	rva_delta_1170_minus_1597	adapter_rva	adapter_receiver_offset	library_rva	library_decision
+10878	function	GetDefaultObjectManager	0xf7210	0x1c2e70	STATIC_CONFIRMED	0x14eeb0	callgraph-vote	0x1c2e70	COMMONLIB_NG,SE_AE_CSV	0x1c2e70	CommonLibSSE-NG BGSDefaultObjectManager::GetSingleton pair 10878/13894. Both functions return a static object's address via a TLS-protected initialization guard. The automatic alternative uses ECX as an index.	+0xcbc60			0x001C2E70	included
+11213	function	MagicItem::CalculateCost	0x101a30	0x14c1f0	TABLE_AND_BINARY_AGREE	0x14c1f0	callgraph-strong	0x14c1f0	COMMONLIB_NG,SE_AE_CSV	0x14c1f0		+0x4a7c0			0x0014C1F0	included
+11275	function	FreeRequestedModel	0x1036a0	0x206e00	TABLE_AND_BINARY_AGREE	0x206e00	callgraph-vote	0x206e00	SE_AE_CSV	0x206e00		+0x103760			0x00206E00	included
+11433	function	BSExtraDataList::GetExtraDataWithoutLocking	0x107480	0x151c30	STATIC_CONFIRMED	0x179250	callgraph-vote	0x151c30	SE_AE_CSV	0x151c30	Both functions perform the extra-data presence-bit test (index divided by 8, 0x17 bound and bit selection) without locking. The automatic alternative at 0x179250 takes a lock and tests the same field after locking.	+0x4a7b0			0x00151C30	included
+11435	function	BSExtraDataList::GetCountOfExtraDataEntries	0x107620	0x151e20	TABLE_AND_BINARY_AGREE	0x151e20	callgraph-vote	0x151e20	SE_AE_CSV	0x151e20		+0x4a800			0x00151E20	included
+11436	function	BSExtraDataList::HasExtraData_Unsafe	0x107650	0x151e50	TABLE_AND_BINARY_AGREE	0x151e50	callgraph-vote	0x151e50	SE_AE_CSV	0x151e50		+0x4a800			0x00151E50	included
+11546	function	BSExtraDataList::GetOwner	0x1131e0	0x15efe0	STATIC_MATCH	0x15efe0	callgraph-strong				Matches 0x1131e0: looks up ownership extra type 0x21 on the same list argument and returns its payload at +0x10 or null. The read lock moved into GetByType at 0x179250.	+0x4be00				runtime call validation pending
+12176	function	BSExtraDataList::AddExtraData	0x131990	0x178ae0	TABLE_AND_BINARY_AGREE	0x178ae0	callgraph-vote	0x178ae0	COMMONLIB_NG,SE_AE_CSV	0x178ae0		+0x47150			0x00178AE0	included
+12192	function	CreateRefHandleId	0x131f60	0x178ec0	STATIC_MATCH	0x178ec0	callgraph-strong				Matches 0x131f60: initializes the handle output, packs generation bits with mask 0x03F00000, and updates the handle index in ref+0x28 under the same handle-table lock.	+0x46f60				runtime call validation pending
+12200	function	TESObjectREFR::GetExtraData	0x1323c0		UNRESOLVED		UNRESOLVED: inside unmatched function						0x00179250	0x70		old ABI replaced in source
+12210	function	Mutex::Lock1	0x132bd0	0x1af7d0	BINARY_ONLY	0x1af7d0	hash					+0x7cc00			0x001AF7D0	included
+12229	function	BSExtraDataList::RemoveExtraDataByType	0x133580	0x17a2c0	TABLE_AND_BINARY_AGREE	0x17a2c0	callgraph-vote	0x17a2c0	SE_AE_CSV	0x17a2c0		+0x46d40			0x0017A2C0	included
+12230	function	BSExtraDataList::RemoveExtraData	0x1335e0	0x17a440	STATIC_MATCH	0x17a440	callgraph-strong				Matches 0x1335e0: acquires the list write lock, forwards the original list, node and R8B delete flag to the removal routine, then releases the lock. The embedded lock moved from +0x10 to +0x18.	+0x46e60				runtime call validation pending
+12272	function	GetLockDifficultyRank	0x1349d0	0x17b620	TABLE_AND_BINARY_AGREE	0x17b620	hash	0x17b620	COMMONLIB_NG,SE_AE_CSV	0x17b620		+0x46c50			0x0017B620	included
+12275	function	IsLockBroken	0x134b10	0x17b770	STATIC_MATCH	0x17b770	callgraph-strong				Matches 0x134b10: requests the player value with selector 0x10, tests its absolute float against a constant, and compares the resulting 1 or 2 against lock+0x14.	+0x46c60				runtime call validation pending
+12666	function	ExtraRefrPath::Setup	0x13dfa0	0x185c30	BINARY_ONLY	0x185c30	locality-sim					+0x47c90				address candidate only
+13163	function	TES::unk	0x1538f0	0x19cdf0	BINARY_ONLY	0x19cdf0	callgraph-strong					+0x49500				address candidate only
+13549	function	TESWorldSpace::GetCellByCoordinateMask	0x165770	0x1af5c0	TABLE_ONLY		UNRESOLVED: inside a rejected match	0x1af5c0	SE_AE_CSV	0x1af5c0		+0x49e50				address candidate only
+13632	function	DataHandler::FindModByFileName	0x16d1b0	0x1b8180	BINARY_ONLY	0x1b8180	hash					+0x4afd0			0x001B8180	included
+13789	function	GetSky	0x177790	0x1c2640	TABLE_AND_BINARY_AGREE	0x1c2640	hash	0x1c2640	COMMONLIB_NG,SE_AE_CSV	0x1c2640		+0x4aeb0			0x001C2640	included
+13882	function	fUnkFile_IsLoaded	0x17c670	0x1c7040	BINARY_ONLY	0x1c7040	hash					+0x4a9d0			0x001C7040	included
+13915	function	TESFile::FixFormIdForThisFile	0x17e180	0x1c8d70	STATIC_MATCH	0x1c8d70	callgraph-strong				Matches leaf 0x17e180: clears the output form ID high byte, checks the light-file flag and repacks either the light index (+0x47A) or full index (+0x478). Range includes both returns.	+0x4abf0				runtime call validation pending
+14108	function	GetScriptEventSourceHolder	0x186790	0x1d5230	TABLE_AND_BINARY_AGREE	0x1d5230	callgraph-strong	0x1d5230	COMMONLIB_NG,SE_AE_CSV	0x1d5230		+0x4eaa0			0x001D5230	included
+14125	function	TESForm::GetEquippedItemTypeId	0x186ef0	0x1d1de0	BINARY_ONLY	0x1d1de0	locality-sim					+0x4aef0				address candidate only
+14461	function	LookupFormById	0x194230	0x1e01a0	TABLE_AND_BINARY_AGREE	0x1e01a0	hash	0x1e01a0	SE_AE_CSV	0x1e01a0		+0x4bf70			0x001E01A0	included
+14577	function	TESLeveledList::unk	0x1973c0	0x1e33a0	BINARY_ONLY	0x1e33a0	locality-1					+0x4bfe0				address candidate only
+14799	function	TESForm::GetGoldValue	0x1a14e0	0x1edea0	STATIC_MATCH	0x1edea0	callgraph-strong				Matches 0x1a14e0: RTTI casts from TESForm to TESValueForm, MagicItem and AlchemyItem in the same order, with the +8 integer value, float-to-int calculation and -1 fallback.	+0x4c9c0				runtime call validation pending
+15231	function	fUnk_CleanupCloneList2	0x1b8ad0	0x205590	BINARY_ONLY	0x205590	callgraph-strong					+0x4cac0				address candidate only
+15232	function	fUnk_CleanupCloneList1	0x1b8b90	0x205650	BINARY_ONLY	0x205650	callgraph-strong					+0x4cac0				address candidate only
+15713	function	GridCellArray::GetCell	0x1d4e60	0x221830	BINARY_ONLY	0x221830	hash					+0x4c9d0			0x00221830	included
+15801	function	TESObjectREFR::GetContainerChanges	0x1d8e20	0x2259d0	BINARY_ONLY	0x2259d0	hash					+0x4cbb0			0x002259D0	included
+15808	function	ExtraContainerChanges::Data::WornHasKeyword	0x1d9170	0x225de0	BINARY_ONLY	0x225de0	hash-local					+0x4cc70				address candidate only
+15873	function	ExtraContainerChanges::Data::GetEquippedArmor	0x1e7570	0x234000	TABLE_AND_BINARY_AGREE	0x234000	callgraph-strong	0x234000	COMMONLIB_NG,SE_AE_CSV	0x234000		+0x4ca90			0x00234000	included
+15874	function	ExtraContainerChanges::Data::UnequipItemSlot	0x1e75c0	0x234050	BINARY_ONLY	0x234050	hash					+0x4ca90			0x00234050	included
+16828	function	LookupObjectByRefHandle	0x2130f0	0x261e40	STATIC_MATCH	0x261e40	callgraph-strong				Matches 0x2130f0 across the chained body through 0x261f4a: same pointer to handle and ref-counted output, 20-bit table index, 0x03F00000 generation check, bit 26 test, ref count updates and non-null return.	+0x4ed50				runtime call validation pending
+17693	function	TESObjectWEAP::Fire	0x235240	0x286c90	TABLE_AND_BINARY_AGREE	0x286c90	callgraph-strong	0x286c90	SE_AE_CSV	0x286c90		+0x51a50			0x00286C90	included
+18185	function	TESImageSpaceModifier::Apply	0x24c860	0x29e0c0	TABLE_AND_BINARY_AGREE	0x29e0c0	callgraph-strong	0x29e0c0	COMMONLIB_NG,SE_AE_CSV	0x29e0c0		+0x51860			0x0029E0C0	included
+18505	function	TESObjectCELL::GetCoordinates	0x2634b0	0x2b69f0	STATIC_MATCH	0x2b69f0	callgraph-strong				Matches leaf 0x2634b0: tests cell flags at +0x40, writes both coordinate outputs from cell data or zeros both. The data pointer moved from +0x60 to +0x68; range includes both returns.	+0x53540				runtime call validation pending
+18524	function	TESObjectCELL::GetOwnerForm	0x265020	0x2b88b0	TABLE_AND_BINARY_AGREE	0x2b88b0	callgraph-strong	0x2b88b0	SE_AE_CSV	0x2b88b0		+0x53890			0x002B88B0	included
+18536	function	TESObjectCELL::GetHavokWorld	0x2654c0	0x2b8d30	TABLE_AND_BINARY_AGREE	0x2b8d30	callgraph	0x2b8d30	COMMONLIB_NG,SE_AE_CSV	0x2b8d30		+0x53870			0x002B8D30	included
+19006	function	TESObjectCELL::AddTranslateObject	0x27ef50	0x2d29a0	BINARY_ONLY	0x2d29a0	callgraph-vote					+0x53a50				address candidate only
+19369	function	TESObjectREFR::Activate	0x296c00	0x2eac20	TABLE_AND_BINARY_AGREE	0x2eac20	callgraph-strong	0x2eac20	COMMONLIB_NG,SE_AE_CSV	0x2eac20		+0x54020			0x002EAC20	included
+19385	function	TESObjectREFR::GetCurrentLocation	0x2994f0	0x2ed5e0	TABLE_AND_BINARY_AGREE	0x2ed5e0	callgraph-strong	0x2ed5e0	COMMONLIB_NG,SE_AE_CSV	0x2ed5e0		+0x540f0			0x002ED5E0	included
+19446	function	TESObjectREFR::unk	0x29cb80	0x2f0e20	TABLE_AND_BINARY_AGREE	0x2f0e20	callgraph-strong	0x2f0e20	COMMONLIB_NG,SE_AE_CSV	0x2f0e20		+0x542a0			0x002F0E20	included
+19818	function	TESObjectREFR::GetTeleportLockData	0x2a74c0	0x2fad60	TABLE_AND_BINARY_AGREE	0x2fad60	callgraph-strong	0x2fad60	COMMONLIB_NG,SE_AE_CSV	0x2fad60		+0x538a0			0x002FAD60	included
+19823	function	TESObjectREFR::GetLockData	0x2a7630	0x2faf80	STATIC_MATCH	0x2faf80	callgraph-strong				Matches 0x2a7630: one reference argument, extra 0x2A lookup on ref+0x70, fallback through the linked reference handle, then the same ref-count release. Both target lookups call 0x179250 on the embedded list.	+0x53950				runtime call validation pending
+20061	function	TESWorldSpace::GetCellByPosition	0x2b3860	0x3082f0	STATIC_MATCH	0x3082f0	callgraph-strong				Matches leaf 0x2b3860: reads x/y from RDX, rounds down, shifts by 12, checks signed 16-bit bounds and returns null out of bounds. Tail target 0x1af5c0 packs the coordinate key and performs the same cell hash lookup as 0x165770.	+0x54a90				runtime call validation pending
+21343	function	Actor::IsBeingRidden	0x2e4310	0x6ab780	STATIC_CONFIRMED		UNRESOLVED: inside a rejected match				Both functions check the mount bit, then acquire the extra-data-list lock, query interaction type 0xA9, release the lock and return a boolean. Confirmed by 13 matched callers and the updated 0x204 (old 0x1FC) flag field.	+0x3c7470			0x006AB780	included
+22315	function	INISettingCollection::FindSettingByName	0x3104d0	0x367270	BINARY_ONLY	0x367270	hash					+0x56da0			0x00367270	included
+23073	function	ApplyPerkEntryPoint	0x32ece0	0x385f30	TABLE_AND_BINARY_AGREE	0x385f30	callgraph-strong	0x385f30	COMMONLIB_NG,SE_AE_CSV	0x385f30		+0x57250			0x00385F30	included
+25980	function	BSFaceGenAnimationData::SetExpression	0x3c3f00	0x41d540	TABLE_AND_BINARY_AGREE	0x41d540	callgraph-vote	0x41d540	COMMONLIB_NG,SE_AE_CSV	0x41d540		+0x59640			0x0041D540	included
+32141	function	IAnimationGraphManagerHolder::SetBool	0x4f06e0	0x54b790	TABLE_AND_BINARY_AGREE	0x54b790	hash	0x54b790	COMMONLIB_NG,SE_AE_CSV	0x54b790		+0x5b0b0			0x0054B790	included
+32289	function	TESCamera::Update	0x4f5b60	0x5510a0	BINARY_ONLY	0x5510a0	callgraph-strong					+0x5b540				address candidate only
+32290	function	TESCamera::SetCameraState	0x4f5c80	0x5511c0	TABLE_AND_BINARY_AGREE	0x5511c0	callgraph-strong	0x5511c0	COMMONLIB_NG,SE_AE_CSV	0x5511c0		+0x5b540			0x005511C0	included
+33281	function	ActiveEffect::GetBaseObject	0x53e110	0x5ac560	BINARY_ONLY	0x5ac560	hash					+0x6e450			0x005AC560	included
+33286	function	ActiveEffect::Dispel	0x53e380	0x5ac880	TABLE_AND_BINARY_AGREE	0x5ac880	callgraph-strong	0x5ac880	COMMONLIB_NG,SE_AE_CSV	0x5ac880		+0x6e500			0x005AC880	included
+33362	function	ActorMagicCaster::Func29	0x541fc0	0x5b0da0	BINARY_ONLY	0x5b0da0	locality-1					+0x6ede0				address candidate only
+33629	function	MagicCaster::Fire	0x54c950	0x5bbd40	BINARY_ONLY	0x5bbd40	callgraph-strong					+0x6f3f0				address candidate only
+33630	function	MagicCaster::InterruptCast	0x54cb70	0x5bbfa0	TABLE_AND_BINARY_AGREE	0x5bbfa0	hash	0x5bbfa0	COMMONLIB_NG,SE_AE_CSV	0x5bbfa0		+0x6f430			0x005BBFA0	included
+33726	function	MagicTarget::DispelEffectsWithArchetype	0x552ce0	0x5c2780	BINARY_ONLY	0x5c2780	hash					+0x6faa0			0x005C2780	included
+33733	function	MagicTarget::HasMagicEffect	0x5530d0	0x5c2b80	TABLE_AND_BINARY_AGREE	0x5c2b80	hash	0x5c2b80	COMMONLIB_NG,SE_AE_CSV	0x5c2b80		+0x6fab0			0x005C2B80	included
+33734	function	MagicTarget::HasMagicEffectWithKeyword	0x553160	0x5c2c10	TABLE_AND_BINARY_AGREE	0x5c2c10	hash	0x5c2c10	COMMONLIB_NG,SE_AE_CSV	0x5c2c10		+0x6fab0			0x005C2C10	included
+33736	function	MagicTarget::HasMagicEffectThatCausesDamage	0x5532b0	0x5c2d60	BINARY_ONLY	0x5c2d60	hash					+0x6fab0			0x005C2D60	included
+33752	function	MagicTarget::FindFirstEffectWithArchetype	0x5543d0	0x5c4250	BINARY_ONLY	0x5c4250	hash					+0x6fe80			0x005C4250	included
+35565	function	Main::Update	0x5b2ff0	0x645ea0	STATIC_CONFIRMED	0x645ea0	locality-1				Main::Update. Matching per-frame ResetEvent loop and related Win32 input checks. The native call at old +0x1E moves to +0x3E.	+0x92eb0			0x00645EA0	included
+35984	function	BSTaskPool_QueueStartCombat	0x5c56c0	0x6564c0	STATIC_CONFIRMED		UNRESOLVED: inside unmatched function				Both functions construct task 0x2A, obtain two reference handles from RDX and R8 and dispatch the task with the RCX task pool. Neighbor task 0x2B in the new image starts at 0x656530.	+0x90e00			0x006564C0	included
+36272	function	Actor::unk_GetMoveController	0x5d2190	0x6628f0	BINARY_ONLY	0x6628f0	callgraph-strong					+0x90760				address candidate only
+36326	function	Actor::Kill_impl2	0x5d4700	0x664f80	BINARY_ONLY	0x664f80	callgraph-vote					+0x90880				address candidate only
+36429	function	Actor::SendAssaultAlarm	0x5de810	0x6703b0	BINARY_ONLY	0x6703b0	locality-sim					+0x91ba0				address candidate only
+36604	function	Actor::Combat_unk1	0x5edef0	0x680740	TABLE_AND_BINARY_AGREE	0x680740	callgraph-strong	0x680740	COMMONLIB_NG,SE_AE_CSV	0x680740		+0x92850			0x00680740	included
+36607	function	Actor::SetCriticalStage	0x5ee680	0x680f20	BINARY_ONLY	0x680f20	callgraph-strong					+0x928a0				address candidate only
+36727	function	Actor::unk_IsInDialogue	0x5fba40	0x68eab0	BINARY_ONLY	0x68eab0	callgraph-vote					+0x93070				address candidate only
+36877	function	Actor::IsOnFlyingMount	0x6057c0	0x698f90	BINARY_ONLY	0x698f90	callgraph-strong					+0x937d0				address candidate only
+36976	function	Character::unk	0x60b9e0	0x69f9c0	BINARY_ONLY	0x69f9c0	locality-sim					+0x93fe0				address candidate only
+37513	function	Actor::RestoreActorValue	0x620900	0x6b1d70	TABLE_AND_BINARY_AGREE	0x6b1d70	callgraph-strong	0x6b1d70	SE_AE_CSV	0x6b1d70		+0x91470			0x006B1D70	included
+37596	function	Actor::ReduceCurrentlyEquippedAmmo	0x624860	0x6b6000	TABLE_AND_BINARY_AGREE	0x6b6000	locality-sim	0x6b6000	SE_AE_CSV	0x6b6000		+0x917a0			0x006B6000	included
+37672	function	fUnk_Attacked	0x6285a0	0x6ba1d0	BINARY_ONLY	0x6ba1d0	locality-sim					+0x91c30				address candidate only
+37757	function	Actor::GetMount	0x62ebc0	0x6c0800	TABLE_AND_BINARY_AGREE	0x6c0800	callgraph-vote	0x6c0800	COMMONLIB_NG,SE_AE_CSV	0x6c0800		+0x91c40			0x006C0800	included
+37758	function	Actor::GetMountedBy	0x62ecd0	0x6c0910	TABLE_AND_BINARY_AGREE	0x6c0910	callgraph-vote	0x6c0910	COMMONLIB_NG,SE_AE_CSV	0x6c0910		+0x91c40			0x006C0910	included
+37773	function	Actor::AddShout	0x62f880	0x6c1740	BINARY_ONLY	0x6c1740	callgraph-strong					+0x91ec0				address candidate only
+37799	function	Character::ApplyAllCombatSpellsFromAttack	0x6310a0	0x6c2ff0	BINARY_ONLY	0x6c2ff0	locality-sim					+0x91f50				address candidate only
+37808	function	Actor::InterruptCast	0x631c80	0x6c3bd0	TABLE_AND_BINARY_AGREE	0x6c3bd0	callgraph-strong	0x6c3bd0	COMMONLIB_NG,SE_AE_CSV	0x6c3bd0		+0x91f50			0x006C3BD0	included
+37828	function	Actor::HasSpell	0x632d10	0x6c4c50	TABLE_AND_BINARY_AGREE	0x6c4c50	callgraph	0x6c4c50	COMMONLIB_NG,SE_AE_CSV	0x6c4c50		+0x91f40			0x006C4C50	included
+37829	function	Actor::HasShout	0x632d50	0x6c4c90	TABLE_AND_BINARY_AGREE	0x6c4c90	hash	0x6c4c90	COMMONLIB_NG,SE_AE_CSV	0x6c4c90		+0x91f40			0x006C4C90	included
+37864	function	Actor::RemoveMagicEffectsDueToAction	0x634b80	0x6c6d90	TABLE_AND_BINARY_AGREE	0x6c6d90	locality-sim	0x6c6d90	COMMONLIB_NG,SE_AE_CSV	0x6c6d90		+0x92210			0x006C6D90	included
+38235	function	ActorProcess::GetEquippedInLeftHand	0x645e60	0x6d88f0	BINARY_ONLY	0x6d88f0	callgraph					+0x92a90				address candidate only
+38236	function	ActorProcess::GetEquippedInRightHand	0x645e70	0x6d8900	BINARY_ONLY	0x6d8900	callgraph					+0x92a90				address candidate only
+38375	function	ActorProcess::unk_Assault	0x64fc50	0x6e2970	BINARY_ONLY	0x6e2970	callgraph-vote					+0x92d20				address candidate only
+38826	function	ActorProcess::GetCharacterController	0x67bdf0	0x70f5d0	BINARY_ONLY	0x70f5d0	hash					+0x937e0			0x0070F5D0	included
+38850	function	ActorProcess::SetHeadTrackTarget	0x67d120	0x7109d0	TABLE_AND_BINARY_AGREE	0x7109d0	hash	0x7109d0	COMMONLIB_NG,SE_AE_CSV	0x7109d0		+0x938b0			0x007109D0	included
+38852	function	ActorProcess::ClearHeadTrackTarget	0x67d190	0x710a40	BINARY_ONLY	0x710a40	hash					+0x938b0			0x00710A40	included
+39375	function	PlayerCharacter::Update	0x69e580	0x732660	STATIC_CONFIRMED		UNRESOLVED: inside unmatched function				PlayerCharacter primary MSVC RTTI-linked vtable slot 0xAD in both versions. The old hook displacement does not land on a target instruction boundary.	+0x940e0			0x00732660	included
+40554	function		0x6e61d0	0x77ae60	BINARY_ONLY	0x77ae60	callgraph-vote					+0x94c90				address candidate only
+40555	function		0x6e64d0	0x77b250	BINARY_ONLY	0x77b250	locality-sim					+0x94d80				address candidate only
+41259	function	PlayerControls::Handle	0x704de0	0x79a970	STATIC_CONFIRMED		UNRESOLVED: inside unmatched function				PlayerControls primary MSVC RTTI-linked vtable slot 1 in both versions. The old hook displacement does not land on a target instruction boundary.	+0x95b90			0x0079A970	included
+41659	function	DoDetectionJob	0x719990	0x7b0710	TABLE_AND_BINARY_AGREE	0x7b0710	locality-sim	0x7b0710	SE_AE_CSV	0x7b0710		+0x96d80			0x007B0710	included
+41778	function	ArrowReleaseHandler::Handle	0x7220b0	0x7b9230	BINARY_ONLY	0x7b9230	locality-sim					+0x97180				address candidate only
+42928	function	CreateProjectile	0x74b170	0x7e46c0	TABLE_AND_BINARY_AGREE	0x7e46c0	locality-sim	0x7e46c0	COMMONLIB_NG,SE_AE_CSV	0x7e46c0		+0x99550			0x007E46C0	included
+49858	function	PlayerCamera::EnterFirstPerson	0x84b200	0x8e3100	TABLE_AND_BINARY_AGREE	0x8e3100	hash	0x8e3100	COMMONLIB_NG,SE_AE_CSV	0x8e3100		+0x97f00			0x008E3100	included
+49863	function	PlayerCamera::EnterThirdPerson	0x84b350	0x8e3260	TABLE_AND_BINARY_AGREE	0x8e3260	callgraph-strong	0x8e3260	COMMONLIB_NG,SE_AE_CSV	0x8e3260		+0x97f10			0x008E3260	included
+49968	function	ThirdPersonState::SetFreeLookMode	0x84fa20	0x8e7dd0	BINARY_ONLY	0x8e7dd0	locality-sim					+0x983b0				address candidate only
+49999	function	BarterMenu::ctor	0x851a00	0x8ea5b0	BINARY_ONLY	0x8ea5b0	locality-sim					+0x98bb0				address candidate only
+50066	function	BarterMenu::dtor	0x855ed0	0x8eee10	STATIC_CONFIRMED		UNRESOLVED: inside unmatched function				BarterMenu primary MSVC RTTI-linked vtable slot 0 in both versions. The target destructor path is reorganized and the old call-site displacement contains a MOV.	+0x98f40			0x008EEE10	included
+50211	function	TESObjectREFR::OpenInventory	0x85eaa0	0x8fbff0	TABLE_AND_BINARY_AGREE	0x8fbff0	hash	0x8fbff0	COMMONLIB_NG,SE_AE_CSV	0x8fbff0		+0x9d550			0x008FBFF0	included
+51236	function	MainMenu::ctor	0x8a12f0	0x941440	STATIC_CONFIRMED	0x941440	locality-sim				MainMenu constructor identity confirmed by the same RTTI-derived vtable and _root.CodeObj behavior. The actual registered 1.6.1170 factory inlines this constructor.	+0xa0150			0x00941440	included
+51324	function	MainMenu::dtor	0x8a7440	0x9470e0	STATIC_CONFIRMED	0x9470e0	callgraph-strong				MainMenu primary virtual destructor slot and matching derived cleanup. The 1.6.1170 scalar deleting destructor inlines the derived destructor body.	+0x9fca0			0x009470E0	included
+52050	function	ShowHUDMessage	0x8da3d0	0x97a5e0	TABLE_ONLY		UNRESOLVED: inside a rejected match	0x97a5e0	COMMONLIB_NG,SE_AE_CSV	0x97a5e0		+0xa0210				address candidate only
+53029	function	Actor::HasLOS	0x91c620	0x9ba120	TABLE_AND_BINARY_AGREE	0x9ba120	hash	0x9ba120	COMMONLIB_NG,SE_AE_CSV	0x9ba120		+0x9db00			0x009BA120	included
+53761	function	papyrus::ActiveMagicEffect::GetCasterActor	0x945ae0	0x9e3920	BINARY_ONLY	0x9e3920	locality-sim					+0x9de40				address candidate only
+53762	function	papyrus::ActiveMagicEffect::GetTargetActor	0x945b50	0x9e3990	BINARY_ONLY	0x9e3990	hash					+0x9de40			0x009E3990	included
+53845	function	papyrus::Actor::HasPerk	0x949d20	0x9e7560	BINARY_ONLY	0x9e7560	hash					+0x9d840			0x009E7560	included
+53846	function	papyrus::Actor::RemovePerk	0x949d70	0x9e75b0	BINARY_ONLY	0x9e75b0	hash					+0x9d840			0x009E75B0	included
+53847	function	papyrus::Actor::RemoveSpell	0x949db0	0x9e75f0	BINARY_ONLY	0x9e75f0	hash-order					+0x9d840				address candidate only
+53848	function	papyrus::Actor::DispelSpell	0x949e10	0x9e7650	BINARY_ONLY	0x9e7650	hash-order					+0x9d840				address candidate only
+53852	function	papyrus::Actor::AddSpell	0x949f40	0x9e7780	BINARY_ONLY	0x9e7780	locality-sim					+0x9d840				address candidate only
+53854	function	papyrus::Actor::AllowPCDialogue	0x94a0c0	0x9e7900	BINARY_ONLY	0x9e7900	hash					+0x9d840			0x009E7900	included
+53856	function	papyrus::Actor::ClearArrested	0x94a360	0x9e7ba0	BINARY_ONLY	0x9e7ba0	locality-1					+0x9d840				address candidate only
+53858	function	papyrus::Actor::ClearExtraArrows	0x94a440	0x9e7c80	BINARY_ONLY	0x9e7c80	hash-local					+0x9d840				address candidate only
+53859	function	papyrus::Actor::ClearLookAt	0x94a450	0x9e7c90	BINARY_ONLY	0x9e7c90	locality-sim					+0x9d840				address candidate only
+53861	function	papyrus::Actor::EquipItem	0x94a5d0	0x9e7e10	BINARY_ONLY	0x9e7e10	locality-sim					+0x9d840				address candidate only
+53862	function	papyrus::Actor::EquipShout	0x94a830	0x9e8070	BINARY_ONLY	0x9e8070	hash-local					+0x9d840				address candidate only
+53863	function	papyrus::Actor::UnequipShout	0x94a870	0x9e80b0	BINARY_ONLY	0x9e80b0	callgraph					+0x9d840				address candidate only
+53864	function	papyrus::Actor::EvaluatePackage	0x94a970	0x9e81b0	BINARY_ONLY	0x9e81b0	hash					+0x9d840			0x009E81B0	included
+53870	function	papyrus::Actor::GetCombatState	0x94aca0	0x9e84e0	BINARY_ONLY	0x9e84e0	locality-1					+0x9d840				address candidate only
+53871	function	papyrus::Actor::GetCombatTarget	0x94acb0	0x9e84f0	BINARY_ONLY	0x9e84f0	locality-sim					+0x9d840				address candidate only
+53872	function	papyrus::Actor::GetCurrentPackage	0x94ad20	0x9e8560	BINARY_ONLY	0x9e8560	hash					+0x9d840			0x009E8560	included
+53873	function	papyrus::Actor::GetDialogueTarget	0x94ad80	0x9e85c0	BINARY_ONLY	0x9e85c0	locality-sim					+0x9d840				address candidate only
+53874	function	papyrus::Actor::GetEquippedSpell	0x94adf0	0x9e8630	BINARY_ONLY	0x9e8630	locality-1					+0x9d840				address candidate only
+53877	function	papyrus::Actor::GetFactionRank	0x94af60	0x9e87a0	BINARY_ONLY	0x9e87a0	hash					+0x9d840			0x009E87A0	included
+53878	function	papyrus::Actor::GetFactionReaction	0x94afb0	0x9e87f0	BINARY_ONLY	0x9e87f0	hash					+0x9d840			0x009E87F0	included
+53879	function	papyrus::Actor::GetHighestRelationshipRank	0x94aff0	0x9e8830	BINARY_ONLY	0x9e8830	hash-local					+0x9d840				address candidate only
+53880	function	papyrus::Actor::GetKiller	0x94b030	0x9e8870	BINARY_ONLY	0x9e8870	locality-sim					+0x9d840				address candidate only
+53881	function	papyrus::Actor::GetForcedLandingMarker	0x94b0c0	0x9e8900	BINARY_ONLY	0x9e8900	locality-1					+0x9d840				address candidate only
+53882	function	papyrus::Actor::GetLowestRelationshipRank	0x94b160	0x9e89a0	BINARY_ONLY	0x9e89a0	hash-local					+0x9d840				address candidate only
+53883	function	papyrus::Actor::GetPlayerControls	0x94b1a0	0x9e89e0	BINARY_ONLY	0x9e89e0	hash					+0x9d840			0x009E89E0	included
+53884	function	papyrus::Actor::GetWarmthRating	0x94b1e0	0x9e8a20	BINARY_ONLY	0x9e8a20	hash-local					+0x9d840				address candidate only
+53885	function	papyrus::Actor::HasAssociation	0x94b1f0	0x9e8a30	BINARY_ONLY	0x9e8a30	hash					+0x9d840			0x009E8A30	included
+53886	function	papyrus::Actor::HasFamilyRelationship	0x94b260	0x9e8aa0	BINARY_ONLY	0x9e8aa0	hash					+0x9d840			0x009E8AA0	included
+53888	function	papyrus::Actor::HasParentRelationship	0x94b340	0x9e8b80	BINARY_ONLY	0x9e8b80	locality-1					+0x9d840				address candidate only
+53889	function	papyrus::Actor::IsAlarmed	0x94b3b0	0x9e8bf0	BINARY_ONLY	0x9e8bf0	hash					+0x9d840			0x009E8BF0	included
+53890	function	papyrus::Actor::IsAllowedToFly	0x94b3f0	0x9E8C30	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::IsAllowedToFly. SE registrar 0x94DF30 (class 0x95052F->0x158305C, method 0x950536->0x158FCE0, ctor 0x950540->0x954830, callback R9 at 0x950528, slot +0x50 store 0x95486E, VM bind 0x950553). AE registrar 0x9EB9D0 (class 0x9EE4A3->0x17C784C, method 0x9EE4AA->0x17D7418, ctor 0x9EE4B4->0x9F3290, callback R9 at 0x9EE49C, slot +0x50 store 0x9F32CE, VM bind 0x9EE4C7). AE entry tail 0x661190.	+0x9d840			0x009E8C30	included
+53891	function	papyrus::Actor::IsArrested	0x94b400	0x9e8c40	BINARY_ONLY	0x9e8c40	locality-sim					+0x9d840				address candidate only
+53892	function	papyrus::Actor::IsBleedingOut	0x94b430	0x9E8C70	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::IsBleedingOut. SE registrar 0x94DF30 (class 0x9506F2->0x158305C, method 0x9506F9->0x158E2D0, ctor 0x950703->0x1250C80, callback LEA at 0x95070B, slot +0x50 store 0x950712, VM bind 0x95073F). AE registrar 0x9EB9D0 (class 0x9EE5D1->0x17C784C, method 0x9EE5D8->0x17D6868, ctor 0x9EE5E2->0x143E0E0, callback LEA at 0x9EE5F1, slot +0x50 store 0x9EE5F8, VM bind 0x9EE62E).	+0x9d840			0x009E8C70	included
+53893	function	papyrus::Actor::IsDead	0x94b450	0x9e8ca0	BINARY_ONLY	0x9e8ca0	hash					+0x9d850			0x009E8CA0	included
+53894	function	papyrus::Actor::IsDetectedBy	0x94b470	0x9e8cc0	BINARY_ONLY	0x9e8cc0	locality-sim					+0x9d850				address candidate only
+53895	function	papyrus::Actor::IsEquipped	0x94b4d0	0x9E8D20	STATIC_CONFIRMED		UNRESOLVED: inside unmatched function				papyrus::Actor::IsEquipped. SE registrar 0x94DF30 (class 0x9509D3->0x158305C, method 0x9509DA->0x16D6460, ctor 0x9509E4->0x955AB0, callback R9 at 0x9509CC, slot +0x50 store 0x955AEC, VM bind 0x9509F7). AE registrar 0x9EB9D0 (class 0x9EE81E->0x17C784C, method 0x9EE825->0x191A260, ctor 0x9EE82F->0x9F3B00, callback R9 at 0x9EE817, slot +0x50 store 0x9F3B3C, VM bind 0x9EE842).	+0x9d850			0x009E8D20	included
+53896	function	papyrus::Actor::IsPlayersLastRiddenHorse	0x94b560	0x9e8e50	BINARY_ONLY	0x9e8e50	hash					+0x9d8f0			0x009E8E50	included
+53898	function	papyrus::Actor::GetRelationshipRank	0x94b670	0x9e8f60	BINARY_ONLY	0x9e8f60	locality-sim					+0x9d8f0				address candidate only
+53899	function	papyrus::Actor::GetSitState	0x94b6e0	0x9E8FD0	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::GetSitState. SE registrar 0x94DF30 (class 0x94FEB0->0x158305C, method 0x94FEB7->0x16D6360, ctor 0x94FEC1->0x1250C80, callback LEA at 0x94FEC9, slot +0x50 store 0x94FED0, VM bind 0x94FEFD). AE registrar 0x9EB9D0 (class 0x9EDD3A->0x17C784C, method 0x9EDD41->0x191A160, ctor 0x9EDD4B->0x143E0E0, callback LEA at 0x9EDD5A, slot +0x50 store 0x9EDD61, VM bind 0x9EDDAA).	+0x9d8f0			0x009E8FD0	included
+53900	function	papyrus::Actor::GetSleepState	0x94b720	0x9E9030	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::GetSleepState. SE registrar 0x94DF30 (class 0x94FF49->0x158305C, method 0x94FF50->0x16D6370, ctor 0x94FF5A->0x1250C80, callback LEA at 0x94FF62, slot +0x50 store 0x94FF69, VM bind 0x94FF96). AE registrar 0x9EB9D0 (class 0x9EDDCE->0x17C784C, method 0x9EDDD5->0x191A170, ctor 0x9EDDDF->0x143E0E0, callback LEA at 0x9EDDE7, slot +0x50 store 0x9EDDEE, VM bind 0x9EDE24).	+0x9d910			0x009E9030	included
+53914	function	papyrus::Actor::RemoveFromAllFactions	0x94bf10	0x9e9880	BINARY_ONLY	0x9e9880	locality-1					+0x9d970				address candidate only
+53919	function	papyrus::Actor::SendTrespassAlarm	0x94c300	0x9e9c60	BINARY_ONLY	0x9e9c60	locality-sim					+0x9d960				address candidate only
+53922	function	papyrus::Actor::SetAllowFlying	0x94c4e0	0x9E9E40	STATIC_CONFIRMED		UNRESOLVED: inside unmatched function				papyrus::Actor::SetAllowFlying. SE registrar 0x94DF30 (class 0x95182C->0x158305C, method 0x951833->0x158EFB8, ctor 0x95183D->0x955590, callback R9 at 0x951825, slot +0x50 store 0x9555CE, VM bind 0x951850). AE registrar 0x9EB9D0 (class 0x9EF9AF->0x17C784C, method 0x9EF9B6->0x17D6EB8, ctor 0x9EF9C0->0x9F37B0, callback R9 at 0x9EF9A8, slot +0x50 store 0x9F37EE, VM bind 0x9EF9D3).	+0x9d960			0x009E9E40	included
+53923	function	papyrus::Actor::SetAllowFlyingEx	0x94c5a0	0x9E9F00	STATIC_CONFIRMED		UNRESOLVED: inside unmatched function				papyrus::Actor::SetAllowFlyingEx. SE registrar 0x94DF30 (class 0x951875->0x158305C, method 0x95187C->0x16D6620, ctor 0x951886->0x956A80, callback R9 at 0x95186E, slot +0x50 store 0x956ABE, VM bind 0x951899). AE registrar 0x9EB9D0 (class 0x9EFA01->0x17C784C, method 0x9EFA08->0x191A420, ctor 0x9EFA12->0x143E0E0, callback LEA at 0x9EFA21, slot +0x50 store 0x9EFA28, VM bind 0x9EFA96).	+0x9d960			0x009E9F00	included
+53924	function	papyrus::Actor::SetAlpha	0x94c660	0x9e9fd0	BINARY_ONLY	0x9e9fd0	locality-sim					+0x9d970				address candidate only
+53929	function	papyrus::Actor::SetForcedLandingMarker	0x94ca20	0x9ea3a0	BINARY_ONLY	0x9ea3a0	hash					+0x9d980			0x009EA3A0	included
+53930	function	papyrus::Actor::SetLookAt	0x94ca90	0x9ea410	BINARY_ONLY	0x9ea410	locality-sim					+0x9d980				address candidate only
+53931	function	papyrus::Actor::SetOutfit	0x94cbc0	0x9ea540	BINARY_ONLY	0x9ea540	locality-sim					+0x9d980				address candidate only
+53932	function	papyrus::Actor::SetPlayerControls	0x94cc90	0x9ea610	BINARY_ONLY	0x9ea610	locality-1					+0x9d980				address candidate only
+53933	function	papyrus::Actor::SetPlayerResistingArrest	0x94cd00	0x9ea680	BINARY_ONLY	0x9ea680	hash					+0x9d980			0x009EA680	included
+53934	function	papyrus::Actor::SetRace	0x94cd30	0x9ea6b0	BINARY_ONLY	0x9ea6b0	locality-sim					+0x9d980				address candidate only
+53935	function	papyrus::Actor::SetRelationshipRank	0x94cdb0	0x9ea730	BINARY_ONLY	0x9ea730	locality-1					+0x9d980				address candidate only
+53936	function	papyrus::Actor::SetRestrained	0x94cf10	0x9ea8f0	BINARY_ONLY	0x9ea8f0	hash-order					+0x9d9e0				address candidate only
+53937	function	papyrus::Actor::SetDontMove	0x94cf50	0x9ea930	BINARY_ONLY	0x9ea930	hash-order					+0x9d9e0				address candidate only
+53939	function	papyrus::Actor::SetUnconscious	0x94d090	0x9eaa70	BINARY_ONLY	0x9eaa70	locality-sim					+0x9d9e0				address candidate only
+53940	function	papyrus::Actor::SetVehicle	0x94d140	0x9eab20	BINARY_ONLY	0x9eab20	hash					+0x9d9e0			0x009EAB20	included
+53941	function	papyrus::Actor::ShowBarterMenu	0x94d1c0	0x9eaba0	BINARY_ONLY	0x9eaba0	hash-local					+0x9d9e0				address candidate only
+53946	function	papyrus::Actor::StopCombat	0x94d7b0	0x9eb250	BINARY_ONLY	0x9eb250	locality-1					+0x9daa0				address candidate only
+53947	function	papyrus::Actor::StopCombatAlarm	0x94d810	0x9eb2b0	BINARY_ONLY	0x9eb2b0	hash					+0x9daa0			0x009EB2B0	included
+53948	function	papyrus::Actor::TrapSoul	0x94d850	0x9eb2f0	BINARY_ONLY	0x9eb2f0	callgraph					+0x9daa0				address candidate only
+53949	function	papyrus::Actor::UnequipAll	0x94d870	0x9eb310	BINARY_ONLY	0x9eb310	callgraph					+0x9daa0				address candidate only
+53950	function	papyrus::Actor::UnequipItem	0x94d890	0x9eb330	BINARY_ONLY	0x9eb330	locality-sim					+0x9daa0				address candidate only
+53952	function	papyrus::Actor::UnLockOwnedDoorsInCell	0x94dc30	0x9eb6d0	BINARY_ONLY	0x9eb6d0	hash					+0x9daa0			0x009EB6D0	included
+53954	function	papyrus::Actor::StartSneaking	0x94dd60	0x9EB800	STATIC_CONFIRMED		UNRESOLVED: inside a rejected match				papyrus::Actor::StartSneaking. SE registrar 0x94DF30 (class 0x9525B7->0x158305C, method 0x9525BE->0x16D6840, ctor 0x9525C8->0x9547B0, callback R9 at 0x9525B0, slot +0x50 store 0x9547EE, VM bind 0x9525DB). AE registrar 0x9EB9D0 (class 0x9F0CE0->0x17C784C, method 0x9F0CE7->0x191A640, ctor 0x9F0CF1->0x9F3220, callback R9 at 0x9F0CD9, slot +0x50 store 0x9F3259, VM bind 0x9F0D04).	+0x9daa0			0x009EB800	included
+53955	function	papyrus::Actor::DrawWeapon	0x94de90	0x9eb940	BINARY_ONLY	0x9eb940	hash					+0x9dab0			0x009EB940	included
+53956	function	papyrus::Actor::StartDeferredKill	0x94deb0	0x9EB960	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::StartDeferredKill. SE registrar 0x94DF30 (class 0x952202->0x158305C, method 0x952209->0x16D67A0, ctor 0x952213->0x9547B0, callback R9 at 0x9521FB, slot +0x50 store 0x9547EE, VM bind 0x952226). AE registrar 0x9EB9D0 (class 0x9F0904->0x17C784C, method 0x9F090B->0x191A5A0, ctor 0x9F0915->0x9F3220, callback R9 at 0x9F08FD, slot +0x50 store 0x9F3259, VM bind 0x9F0928). AE entry tail 0x6B9E90.	+0x9dab0			0x009EB960	included
+53957	function	papyrus::Actor::EndDeferredKill	0x94dec0	0x9EB970	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::EndDeferredKill. SE registrar 0x94DF30 (class 0x94EB9B->0x158305C, method 0x94EBA2->0x16D6210, ctor 0x94EBAC->0x1250C80, callback LEA at 0x94EBB4, slot +0x50 store 0x94EBBB, VM bind 0x94EBE5). AE registrar 0x9EB9D0 (class 0x9EC7E9->0x17C784C, method 0x9EC7F0->0x191A010, ctor 0x9EC7FA->0x143E0E0, callback LEA at 0x9EC809, slot +0x50 store 0x9EC810, VM bind 0x9EC83C). AE entry tail 0x6B9ED0.	+0x9dab0			0x009EB970	included
+54119	function	papyrus::Actor::AllowBleedoutDialogue	0x958260	0x9F5210	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::AllowBleedoutDialogue. SE registrar 0x94DF30 (class 0x94E1CB->0x158305C, method 0x94E1D2->0x16D6130, ctor 0x94E1DC->0x1250C80, callback LEA at 0x94E1E4, slot +0x50 store 0x94E1EB, VM bind 0x94E234). AE registrar 0x9EB9D0 (class 0x9EBCFA->0x17C784C, method 0x9EBD01->0x1919F30, ctor 0x9EBD0B->0x143E0E0, callback LEA at 0x9EBD13, slot +0x50 store 0x9EBD1A, VM bind 0x9EBD5E).	+0x9cfb0			0x009F5210	included
+54120	function	papyrus::Actor::CanFlyHere	0x958280	0x9f5230	TABLE_AND_BINARY_AGREE	0x9f5230	callgraph	0x9f5230	SE_AE_CSV	0x9f5230		+0x9cfb0			0x009F5230	included
+54121	function	papyrus::Actor::ClearKeepOffsetFromActor	0x958290	0x9f5240	TABLE_AND_BINARY_AGREE	0x9f5240	hash-local	0x9f5240	SE_AE_CSV	0x9f5240		+0x9cfb0			0x009F5240	included
+54122	function	papyrus::Actor::Dismount	0x9582a0	0x9f5250	BINARY_ONLY	0x9f5250	callgraph					+0x9cfb0				address candidate only
+54123	function	papyrus::Actor::DispelAllSpells	0x9582b0	0x9f5260	BINARY_ONLY	0x9f5260	piece					+0x9cfb0				address candidate only
+54124	function	papyrus::Actor::DoCombatSpellApply	0x9582c0	0x9F5270	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::DoCombatSpellApply. SE registrar 0x94DF30 (class 0x94EA6C->0x158305C, method 0x94EA73->0x16D61E8, ctor 0x94EA7D->0x955DB0, callback R9 at 0x94EA65, slot +0x50 store 0x955DF2, VM bind 0x94EA90). AE registrar 0x9EB9D0 (class 0x9EC5BA->0x17C784C, method 0x9EC5C1->0x1919FE8, ctor 0x9EC5CB->0x143E0E0, callback LEA at 0x9EC5DB, slot +0x50 store 0x9EC5E2, VM bind 0x9EC6CF). AE entry tail 0x6B9F10.	+0x9cfb0			0x009F5270	included
+54125	function	papyrus::Actor::EnableAI	0x9582d0	0x9F5280	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::EnableAI. SE registrar 0x94DF30 (class 0x94EADF->0x158305C, method 0x94EAE6->0x16D6200, ctor 0x94EAF0->0x1250C80, callback LEA at 0x94EAFF, slot +0x50 store 0x94EB06, VM bind 0x94EB4F). AE registrar 0x9EB9D0 (class 0x9EC71F->0x17C784C, method 0x9EC726->0x191A000, ctor 0x9EC730->0x143E0E0, callback LEA at 0x9EC73F, slot +0x50 store 0x9EC746, VM bind 0x9EC79D). AE entry tail 0x6764E0.	+0x9cfb0			0x009F5280	included
+54126	function	papyrus::Actor::GetBribeAmount	0x9582e0	0x9f5290	BINARY_ONLY	0x9f5290	callgraph					+0x9cfb0				address candidate only
+54127	function	papyrus::Actor::GetCrimeFaction	0x9582f0	0x9F52A0	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::GetCrimeFaction. SE registrar 0x94DF30 (class 0x94F1B3->0x158305C, method 0x94F1BA->0x16D6250, ctor 0x94F1C4->0x954350, callback R9 at 0x94F1AC, slot +0x50 store 0x95438E, VM bind 0x94F1D7). AE registrar 0x9EB9D0 (class 0x9ECD52->0x17C784C, method 0x9ECD59->0x191A050, ctor 0x9ECD63->0x143E0E0, callback LEA at 0x9ECD73, slot +0x50 store 0x9ECD7A, VM bind 0x9ECDC2). AE entry tail 0x66BF80.	+0x9cfb0			0x009F52A0	included
+54128	function	papyrus::Actor::GetEquippedShield	0x958300	0x9f52b0	TABLE_ONLY		UNRESOLVED: inside unmatched leaf chunk	0x9f52b0	SE_AE_CSV	0x9f52b0		+0x9cfb0				address candidate only
+54129	function	papyrus::Actor::GetFlyingState	0x958330	0x9f52e0	TABLE_AND_BINARY_AGREE	0x9f52e0	locality-1	0x9f52e0	SE_AE_CSV	0x9f52e0		+0x9cfb0			0x009F52E0	included
+54130	function	papyrus::Actor::GetGoldAmount	0x958340	0x9f52f0	TABLE_AND_BINARY_AGREE	0x9f52f0	hash-local	0x9f52f0	SE_AE_CSV	0x9f52f0		+0x9cfb0			0x009F52F0	included
+54131	function	papyrus::Actor::GetLevel	0x958350	0x9f5300	TABLE_AND_BINARY_AGREE	0x9f5300	hash	0x9f5300	SE_AE_CSV	0x9f5300		+0x9cfb0			0x009F5300	included
+54132	function	papyrus::Actor::GetLightLevel	0x958370	0x9f5320	TABLE_ONLY		UNRESOLVED: inside unmatched leaf chunk	0x9f5320	SE_AE_CSV	0x9f5320		+0x9cfb0				address candidate only
+54133	function	papyrus::Actor::GetNoBleedoutRecovery	0x958380	0x9f5330	TABLE_AND_BINARY_AGREE	0x9f5330	piece	0x9f5330	SE_AE_CSV	0x9f5330		+0x9cfb0			0x009F5330	included
+54135	function	papyrus::Actor::GetVoiceRecoveryTime	0x9583a0	0x9F5350	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::GetVoiceRecoveryTime. SE registrar 0x94DF30 (class 0x94FFE3->0x158305C, method 0x94FFEA->0x16D6380, ctor 0x94FFF4->0x954230, callback R9 at 0x94FFDC, slot +0x50 store 0x95426E, VM bind 0x950007). AE registrar 0x9EB9D0 (class 0x9EDE4A->0x17C784C, method 0x9EDE51->0x191A180, ctor 0x9EDE5B->0x9F3100, callback R9 at 0x9EDE43, slot +0x50 store 0x9F313E, VM bind 0x9EDE6E). AE entry tail 0x6C67C0.	+0x9cfb0			0x009F5350	included
+54136	function	papyrus::Actor::IsAlerted	0x9583b0	0x9F5360	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::IsAlerted. SE registrar 0x94DF30 (class 0x9504BE->0x158305C, method 0x9504C5->0x16D63F0, ctor 0x9504CF->0x954830, callback R9 at 0x9504B7, slot +0x50 store 0x95486E, VM bind 0x9504E2). AE registrar 0x9EB9D0 (class 0x9EE457->0x17C784C, method 0x9EE45E->0x191A1F0, ctor 0x9EE468->0x9F3290, callback R9 at 0x9EE450, slot +0x50 store 0x9F32CE, VM bind 0x9EE47B). AE entry tail 0x662B40.	+0x9cfb0			0x009F5360	included
+54137	function	papyrus::Actor::IsArrestingTarget	0x9583c0	0x9F5370	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::IsArrestingTarget. SE registrar 0x94DF30 (class 0x950611->0x158305C, method 0x950618->0x16D6410, ctor 0x950622->0x954830, callback R9 at 0x95060A, slot +0x50 store 0x95486E, VM bind 0x950635). AE registrar 0x9EB9D0 (class 0x9EE53B->0x17C784C, method 0x9EE542->0x191A210, ctor 0x9EE54C->0x9F3290, callback R9 at 0x9EE534, slot +0x50 store 0x9F32CE, VM bind 0x9EE55F). AE entry tail 0x671A60.	+0x9cfb0			0x009F5370	included
+54139	function	papyrus::Actor::IsBribed	0x9583e0	0x9F5400	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::IsBribed. SE registrar 0x94DF30 (class 0x95078C->0x158305C, method 0x950793->0x16D6428, ctor 0x95079D->0x954830, callback R9 at 0x950785, slot +0x50 store 0x95486E, VM bind 0x9507B0). AE registrar 0x9EB9D0 (class 0x9EE656->0x17C784C, method 0x9EE65D->0x191A228, ctor 0x9EE667->0x9F3290, callback R9 at 0x9EE64F, slot +0x50 store 0x9F32CE, VM bind 0x9EE67A). AE entry tail 0x662620.	+0x9d020			0x009F5400	included
+54140	function	papyrus::Actor::IsChild	0x9583f0	0x9f5410	BINARY_ONLY	0x9f5410	hash					+0x9d020			0x009F5410	included
+54141	function	papyrus::Actor::IsCommandedActor	0x958400	0x9f5420	TABLE_ONLY		UNRESOLVED: inside unmatched leaf chunk	0x9f5420	SE_AE_CSV	0x9f5420		+0x9d020				address candidate only
+54142	function	papyrus::Actor::IsDoingFavor	0x958410	0x9f5430	TABLE_ONLY		UNRESOLVED: inside unmatched leaf chunk	0x9f5430	SE_AE_CSV	0x9f5430		+0x9d020				address candidate only
+54143	function	papyrus::Actor::IsEssential	0x958420	0x9f5440	TABLE_ONLY		UNRESOLVED: inside unmatched leaf chunk	0x9f5440	SE_AE_CSV	0x9f5440		+0x9d020				address candidate only
+54144	function	papyrus::Actor::IsFlying	0x958430	0x9f5450	TABLE_ONLY		UNRESOLVED: inside unmatched leaf chunk	0x9f5450	SE_AE_CSV	0x9f5450		+0x9d020				address candidate only
+54145	function	papyrus::Actor::IsGhost	0x958450	0x9F5470	STATIC_CONFIRMED	0x9f5350	callgraph	0x9f5470	SE_AE_CSV	0x9f5470	papyrus::Actor::IsGhost. SE registrar 0x94DF30 (class 0x950B0B->0x158305C, method 0x950B12->0x16D6480, ctor 0x950B1C->0x954830, callback R9 at 0x950B04, slot +0x50 store 0x95486E, VM bind 0x950B2F). AE registrar 0x9EB9D0 (class 0x9EE902->0x17C784C, method 0x9EE909->0x191A280, ctor 0x9EE913->0x9F3290, callback R9 at 0x9EE8FB, slot +0x50 store 0x9F32CE, VM bind 0x9EE926). AE entry tail 0x662C90. 0x9f5350 is registered as Actor.GetVoiceRecoveryTime.	+0x9d020			0x009F5470	included
+54146	function	papyrus::Actor::IsGuard	0x958460	0x9f5480	TABLE_ONLY		UNRESOLVED: inside unmatched leaf chunk	0x9f5480	SE_AE_CSV	0x9f5480		+0x9d020				address candidate only
+54147	function	papyrus::Actor::IsHostileToActor	0x958470	0x9f5490	TABLE_AND_BINARY_AGREE	0x9f5490	hash-local	0x9f5490	SE_AE_CSV	0x9f5490		+0x9d020			0x009F5490	included
+54148	function	papyrus::Actor::IsInCombat	0x958480	0x9f54a0	TABLE_AND_BINARY_AGREE	0x9f54a0	hash	0x9f54a0	SE_AE_CSV	0x9f54a0		+0x9d020			0x009F54A0	included
+54149	function	papyrus::Actor::IsInFaction	0x958490	0x9f54b0	TABLE_AND_BINARY_AGREE	0x9f54b0	hash	0x9f54b0	SE_AE_CSV	0x9f54b0		+0x9d020			0x009F54B0	included
+54150	function	papyrus::Actor::IsInKillMove	0x9584a0	0x9F54C0	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::IsInKillMove. SE registrar 0x94DF30 (class 0x950CA0->0x158305C, method 0x950CA7->0x16D6498, ctor 0x950CB1->0x954830, callback R9 at 0x950C99, slot +0x50 store 0x95486E, VM bind 0x950CC4). AE registrar 0x9EB9D0 (class 0x9EEAEB->0x17C784C, method 0x9EEAF2->0x191A298, ctor 0x9EEAFC->0x9F3290, callback R9 at 0x9EEAE4, slot +0x50 store 0x9F32CE, VM bind 0x9EEB0F). AE entry tail 0x6B9E70.	+0x9d020			0x009F54C0	included
+54151	function	papyrus::Actor::IsIntimidated	0x9584b0	0x9e8c30	BINARY_ONLY	0x9e8c30	callgraph					+0x90780				address candidate only
+54152	function	papyrus::Actor::IsOnMount	0x9584c0	0x9F54E0	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::IsOnMount. SE registrar 0x94DF30 (class 0x950D32->0x158305C, method 0x950D39->0x16D64B8, ctor 0x950D43->0x954830, callback R9 at 0x950D2B, slot +0x50 store 0x95486E, VM bind 0x950D56). AE registrar 0x9EB9D0 (class 0x9EEB83->0x17C784C, method 0x9EEB8A->0x191A2B8, ctor 0x9EEB94->0x9F3290, callback R9 at 0x9EEB7C, slot +0x50 store 0x9F32CE, VM bind 0x9EEBA7). AE entry tail 0x280270.	+0x9d020			0x009F54E0	included
+54153	function	papyrus::Actor::IsOverEncumbered	0x9584d0	0x9f5370	BINARY_ONLY	0x9f5370	callgraph					+0x9cea0				address candidate only
+54154	function	papyrus::Actor::IsPlayerTeammate	0x9584e0	0x9F5500	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::IsPlayerTeammate. SE registrar 0x94DF30 (class 0x950E0C->0x158305C, method 0x950E13->0x16D64E8, ctor 0x950E1D->0x1250C80, callback LEA at 0x950E25, slot +0x50 store 0x950E2C, VM bind 0x950E59). AE registrar 0x9EB9D0 (class 0x9EEC67->0x17C784C, method 0x9EEC6E->0x191A2E8, ctor 0x9EEC78->0x9F3290, callback R9 at 0x9EEC60, slot +0x50 store 0x9F32CE, VM bind 0x9EEC8B).	+0x9d020			0x009F5500	included
+54155	function	papyrus::Actor::IsRunning	0x9584f0	0x9F5510	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::IsRunning. SE registrar 0x94DF30 (class 0x950E7E->0x158305C, method 0x950E85->0x15896E0, ctor 0x950E8F->0x954830, callback R9 at 0x950E77, slot +0x50 store 0x95486E, VM bind 0x950EA2). AE registrar 0x9EB9D0 (class 0x9EECB3->0x17C784C, method 0x9EECBA->0x17D48D8, ctor 0x9EECC4->0x9F3290, callback R9 at 0x9EECAC, slot +0x50 store 0x9F32CE, VM bind 0x9EECD7). AE entry tail 0x661880.	+0x9d020			0x009F5510	included
+54156	function	papyrus::Actor::IsSneaking	0x958500	0x9f5520	TABLE_AND_BINARY_AGREE	0x9f5520	locality-sim	0x9f5520	SE_AE_CSV	0x9f5520		+0x9d020			0x009F5520	included
+54157	function	papyrus::Actor::IsSprinting	0x958560	0x9f5580	TABLE_AND_BINARY_AGREE	0x9f5580	piece	0x9f5580	SE_AE_CSV	0x9f5580		+0x9d020			0x009F5580	included
+54158	function	papyrus::Actor::IsTrespassing	0x958580	0x9f55a0	TABLE_AND_BINARY_AGREE	0x9f55a0	piece	0x9f55a0	SE_AE_CSV	0x9f55a0		+0x9d020			0x009F55A0	included
+54159	function	papyrus::Actor::IsUnconscious	0x958590	0x9f55b0	TABLE_AND_BINARY_AGREE	0x9f55b0	piece	0x9f55b0	SE_AE_CSV	0x9f55b0		+0x9d020			0x009F55B0	included
+54160	function	papyrus::Actor::IsWeaponDrawn	0x9585b0	0x9F55D0	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::IsWeaponDrawn. SE registrar 0x94DF30 (class 0x95103A->0x158305C, method 0x951041->0x16D6510, ctor 0x95104B->0x1250C80, callback LEA at 0x951053, slot +0x50 store 0x95105A, VM bind 0x951087). AE registrar 0x9EB9D0 (class 0x9EEE2F->0x17C784C, method 0x9EEE36->0x191A310, ctor 0x9EEE40->0x9F3290, callback R9 at 0x9EEE28, slot +0x50 store 0x9F32CE, VM bind 0x9EEE53).	+0x9d020			0x009F55D0	included
+54161	function	papyrus::Actor::RemoveFromFaction	0x9585d0	0x9F55F0	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::RemoveFromFaction. SE registrar 0x94DF30 (class 0x951414->0x158305C, method 0x95141B->0x158AE80, ctor 0x951425->0x955290, callback R9 at 0x95140D, slot +0x50 store 0x9552CC, VM bind 0x951438). AE registrar 0x9EB9D0 (class 0x9EF523->0x17C784C, method 0x9EF52A->0x17D5240, ctor 0x9EF534->0x9F35A0, callback R9 at 0x9EF51C, slot +0x50 store 0x9F35DC, VM bind 0x9EF547). AE entry tail 0x68B470.	+0x9d020			0x009F55F0	included
+54162	function	papyrus::Actor::RemoveShout	0x9585e0	0x9F5600	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::Actor::RemoveShout. SE registrar 0x94DF30 (class 0x9514EF->0x158305C, method 0x9514F6->0x158E448, ctor 0x951500->0x955CF0, callback R9 at 0x9514E8, slot +0x50 store 0x955D2C, VM bind 0x951513). AE registrar 0x9EB9D0 (class 0x9EF62D->0x17C784C, method 0x9EF634->0x17D6910, ctor 0x9EF63E->0x9F3BC0, callback R9 at 0x9EF626, slot +0x50 store 0x9F3BFC, VM bind 0x9EF651). AE entry tail 0x6C17A0.	+0x9d020			0x009F5600	included
+54163	function	papyrus::Actor::ResetHealthAndLimbs	0x9585f0	0x9f5610	BINARY_ONLY	0x9f5610	hash-local					+0x9d020				address candidate only
+54164	function	papyrus::Actor::SetAlert	0x958600	0x9f5620	TABLE_AND_BINARY_AGREE	0x9f5620	hash-order	0x9f5620	SE_AE_CSV	0x9f5620		+0x9d020			0x009F5620	included
+54165	function	papyrus::Actor::SetAttackActorOnSight	0x958610	0x9f5630	TABLE_AND_BINARY_AGREE	0x9f5630	hash-order	0x9f5630	SE_AE_CSV	0x9f5630		+0x9d020			0x009F5630	included
+54166	function	papyrus::Actor::SetBribed	0x958620	0x9f5640	TABLE_AND_BINARY_AGREE	0x9f5640	hash-order	0x9f5640	SE_AE_CSV	0x9f5640		+0x9d020			0x009F5640	included
+54167	function	papyrus::Actor::SetCrimeFaction	0x958630	0x9f5650	TABLE_AND_BINARY_AGREE	0x9f5650	hash-local	0x9f5650	SE_AE_CSV	0x9f5650		+0x9d020			0x009F5650	included
+54168	function	papyrus::Actor::SetDoingFavor	0x958640	0x9f5660	TABLE_ONLY		UNRESOLVED: inside unmatched leaf chunk	0x9f5660	SE_AE_CSV	0x9f5660		+0x9d020				address candidate only
+54169	function	papyrus::Actor::SetGhost	0x958650	0x9f5670	TABLE_ONLY		UNRESOLVED: inside unmatched leaf chunk	0x9f5670	SE_AE_CSV	0x9f5670		+0x9d020				address candidate only
+54170	function	papyrus::Actor::SetIntimidated	0x958660	0x9f5680	TABLE_ONLY		UNRESOLVED: inside unmatched leaf chunk	0x9f5680	SE_AE_CSV	0x9f5680		+0x9d020				address candidate only
+54171	function	papyrus::Actor::SetNoBleedoutRecovery	0x958670	0x9f5690	TABLE_ONLY		UNRESOLVED: inside unmatched leaf chunk	0x9f5690	SE_AE_CSV	0x9f5690		+0x9d020				address candidate only
+54172	function	papyrus::Actor::SetNotShowOnStealthMeter	0x958680	0x9f56a0	TABLE_ONLY		UNRESOLVED: inside unmatched leaf chunk	0x9f56a0	SE_AE_CSV	0x9f56a0		+0x9d020				address candidate only
+54173	function	papyrus::Actor::SetPlayerTeammate	0x958690	0x9f56b0	TABLE_AND_BINARY_AGREE	0x9f56b0	hash	0x9f56b0	SE_AE_CSV	0x9f56b0		+0x9d020			0x009F56B0	included
+54174	function	papyrus::Actor::SetVoiceRecoveryTime	0x9586b0	0x9f56d0	BINARY_ONLY	0x9f56d0	hash-local					+0x9d020				address candidate only
+54175	function	papyrus::Actor::WillIntimidateSucceed	0x9586c0	0x9f56e0	BINARY_ONLY	0x9f56e0	callgraph					+0x9d020				address candidate only
+54632	function	papyrus::ReferenceAlias::Clear	0x969f60	0xa033a0	BINARY_ONLY	0xa033a0	callgraph					+0x99440				address candidate only
+54633	function	papyrus::ReferenceAlias::GetReference	0x969fb0	0xa033f0	BINARY_ONLY	0xa033f0	locality-1					+0x99440				address candidate only
+54634	function	papyrus::ReferenceAlias::ForceRefTo	0x96a030	0xa03470	BINARY_ONLY	0xa03470	hash					+0x99440			0x00A03470	included
+55187	function	papyrus::EffectShader::Stop	0x981ea0	0xA1B650	STATIC_CONFIRMED		UNRESOLVED: inside unmatched leaf chunk				papyrus::EffectShader::Stop. SE registrar 0x981F00 (class 0x98200E->0x15535C8, method 0x982015->0x16D9AC8, ctor 0x98201F->0x1250C80, callback LEA at 0x98202F, slot +0x50 store 0x982036, VM bind 0x982094). AE registrar 0xA1B6B0 (class 0xA1B831->0x17973E8, method 0xA1B838->0x191D728, ctor 0xA1B842->0x143E0E0, callback LEA at 0xA1B852, slot +0x50 store 0xA1B859, VM bind 0xA1B8A0). AE non-null path tail 0x7725F0.	+0x997b0			0x00A1B650	included
+55288	function	papyrus::Form::GetGoldValue	0x985ab0	0xa1ec10	BINARY_ONLY	0xa1ec10	hash					+0x99160			0x00A1EC10	included
+55289	function	papyrus::Form::HasKeyword	0x985af0	0xa1ec50	BINARY_ONLY	0xa1ec50	hash					+0x99160			0x00A1EC50	included
+55369	function	papyrus::ImageSpaceModifier::Remove	0x988b60	0xa21b00	BINARY_ONLY	0xa21b00	callgraph					+0x98fa0				address candidate only
+55527	function	papyrus::Cell::IsAttached	0x98ef10	0xa274e0	BINARY_ONLY	0xa274e0	hash					+0x985d0			0x00A274E0	included
+55528	function	papyrus::Cell::IsInterior	0x98ef20	0xa274f0	BINARY_ONLY	0xa274f0	hash					+0x985d0			0x00A274F0	included
+56364	function	papyrus::Quest::GetAlias	0x9b44d0	0xa499c0	BINARY_ONLY	0xa499c0	callgraph					+0x954f0				address candidate only
+61531	function	hkpCharacterContext::GetCharacterState	0xab9290	0xb7ae60	BINARY_ONLY	0xb7ae60	callgraph					+0xc1bd0				address candidate only
+66391	function	BSAudioManager::GetSingleton	0xbee580	0xcb0490	TABLE_AND_BINARY_AGREE	0xcb0490	callgraph	0xcb0490	COMMONLIB_NG,SE_AE_CSV	0xcb0490		+0xc1f10			0x00CB0490	included
+66859	function	Memory::Allocate	0xc02260	0xcc40c0	TABLE_AND_BINARY_AGREE	0xcc40c0	callgraph-strong	0xcc40c0	COMMONLIB_NG,SE_AE_CSV	0xcc40c0		+0xc1e60			0x00CC40C0	included
+66861	function	Memory::Free	0xc02560	0xcc4510	TABLE_AND_BINARY_AGREE	0xcc4510	hash	0xcc4510	COMMONLIB_NG,SE_AE_CSV	0xcc4510		+0xc1fb0			0x00CC4510	included
+66862	function	Memory::static_ctor	0xc026d0	0xcc4680	BINARY_ONLY	0xcc4680	callgraph-strong					+0xc1fb0				address candidate only
+66976	function	MutexRW::EnterReadLock	0xc072d0	0xcc90c0	TABLE_AND_BINARY_AGREE	0xcc90c0	hash	0xcc90c0	COMMONLIB_NG,SE_AE_CSV	0xcc90c0		+0xc1df0			0x00CC90C0	included
+66977	function	MutexRW::EnterWriteLock	0xc07350	0xcc9140	TABLE_AND_BINARY_AGREE	0xcc9140	hash	0xcc9140	COMMONLIB_NG,SE_AE_CSV	0xcc9140		+0xc1df0			0x00CC9140	included
+66982	function	MutexRW::ExitReadLock	0xc07590	0xcc9380	TABLE_AND_BINARY_AGREE	0xcc9380	callgraph	0xcc9380	COMMONLIB_NG,SE_AE_CSV	0xcc9380		+0xc1df0			0x00CC9380	included
+66983	function	MutexRW::ExitWriteLock	0xc075a0	0xcc9390	TABLE_AND_BINARY_AGREE	0xcc9390	callgraph-strong	0xcc9390	COMMONLIB_NG,SE_AE_CSV	0xcc9390		+0xc1df0			0x00CC9390	included
+67819	function	BSFixedString::Initialize	0xc28bf0	0xcec5d0	TABLE_AND_BINARY_AGREE	0xcec5d0	callgraph-strong	0xcec5d0	COMMONLIB_NG,SE_AE_CSV	0xcec5d0		+0xc39e0			0x00CEC5D0	included
+67822	function	BSFixedString::Release	0xc28d40	0xcec740	BINARY_ONLY	0xcec740	callgraph-strong					+0xc3a00				address candidate only
+67991	function	JobList::Begin	0xc31e80	0xcf67f0	TABLE_AND_BINARY_AGREE	0xcf67f0	hash	0xcf67f0	SE_AE_CSV	0xcf67f0		+0xc4970			0x00CF67F0	included
+67992	function	JobList::Finish	0xc31ea0	0xcf6810	TABLE_AND_BINARY_AGREE	0xcf6810	callgraph	0xcf6810	SE_AE_CSV	0xcf6810		+0xc4970			0x00CF6810	included
+68836	function	NiObject::Clone	0xc52820	0xd17f60	BINARY_ONLY	0xd17f60	hash					+0xc5740			0x00D17F60	included
+68900	function	NiAVObject::UpdateObjectUpwards	0xc56b50	0xd1bf70	TABLE_AND_BINARY_AGREE	0xd1bf70	hash	0xd1bf70	COMMONLIB_NG,SE_AE_CSV	0xd1bf70		+0xc5420			0x00D1BF70	included
+73882	function	SettingT_gs_T1_ge_::SetStringValue	0xd28c40	0xdfcfb0	BINARY_ONLY	0xdfcfb0	locality-sim					+0xd4370				address candidate only
+73884	function	GetINISettingTypeFromName	0xd28e70	0xdfd1f0	BINARY_ONLY	0xdfd1f0	callgraph-strong					+0xd4380				address candidate only
+74038	function	RequestModel	0xd2ee20	0xe03aa0	STATIC_MATCH	0xe03aa0	callgraph-strong				Matches 0xd2ee20 across the chained body through 0xe03bef: consumes the path and both request pointers plus the R9D flag, rejects null/empty paths, normalizes with a 0x104-byte buffer, and preserves status 6 handling and the success output path.	+0xd4c80				runtime call validation pending
+74039	function	RequestModel2	0xd2efe0	0xe03c00	STATIC_MATCH	0xe03c00	callgraph-vote				Matches 0xd2efe0: consumes only the original three input arguments, saves/sets/restores TLS+0x768 with value 0xD and follows the same status 6 then status 1 fallback. The earlier call to the four-argument request is inlined with an internal flag.	+0xd4c20				runtime call validation pending
+75973	function		0xda3b40	0xe82410	BINARY_ONLY	0xe82410	hash					+0xde8d0			0x00E82410	included
+76160	function	GetNiObjectFromHavokCollidable	0xdad060	0xe8c250	BINARY_ONLY	0xe8c250	hash					+0xdf1f0			0x00E8C250	included
+76258	function	bhkRigidBody::setActivated	0xdb3650	0xe93140	BINARY_ONLY	0xe93140	hash					+0xdfaf0			0x00E93140	included
+76261	function	bhkRigidBody::applyLinearImpulseAsCriticalOperation	0xdb3890	0xe93380	TABLE_AND_BINARY_AGREE	0xe93380	hash	0xe93380	COMMONLIB_NG,SE_AE_CSV	0xe93380		+0xdfaf0			0x00E93380	included
+76539	function	BSFadeNode::UpdateCollisionObject	0xdc5ee0	0xea5980	BINARY_ONLY	0xea5980	callgraph-strong					+0xdfaa0				address candidate only
+79937	function	MenuManager::IsMenuOpen	0xebe150	0xfa37b0	STATIC_MATCH	0xfa37b0	callgraph-strong				Matches 0xebe150: the menu-name hash lookup moved to 0xfa7020; both paths read open bit 0x40 at menu+0x1C if found, release the temporary menu reference and return false if absent.	+0xe5660				runtime call validation pending
+100414	function	NiCamera::CalculateAndDrawShadowCasterLights	0x12e2660	0x14cbb90	BINARY_ONLY	0x14cbb90	locality-1					+0x1e9530				address candidate only
+100419	function	CalculateActiveShadowCasterLights	0x12e2f60	0x14cc570	BINARY_ONLY	0x14cc570	locality-sim					+0x1e9610				address candidate only
+227780	function	papyrus::Actor::GetLeveledActorBase	0x94b140	0x9e8980	BINARY_ONLY	0x9e8980	hash					+0x9d840			0x009E8980	included
+227781	function	papyrus::Actor::GetEquippedShout	0x958310	0x9f52c0	TABLE_ONLY		UNRESOLVED: inside unmatched leaf chunk	0x9f52c0	SE_AE_CSV	0x9f52c0		+0x9cfb0				address candidate only
+227783	function	papyrus::Actor::EquipSpell	0x94a8b0	0x9e80f0	BINARY_ONLY	0x9e80f0	callgraph					+0x9d840				address candidate only
+227784	function	papyrus::Actor::UnequipSpell	0x94a910	0x9e8150	BINARY_ONLY	0x9e8150	callgraph					+0x9d840				address candidate only
+229633	global	int64 (__fastcall *[3])()	0x152cbe0	0x1771490	BINARY_ONLY	0x1771490	rtti-vtable					+0x2448b0				address candidate only
+501132	global	gUnkCloneValue2	0x1db3488	0x1fd6514	BINARY_ONLY	0x1fd6514	ref					+0x22308c				address candidate only
+501133	global	gUnkCloneValue1	0x1db348c	0x1fd6518	BINARY_ONLY	0x1fd6518	ref					+0x22308c				address candidate only
+501244	global	SettingT_gs_T1_ge_	0x1db3e28	0x1fd6ea8	BINARY_ONLY	0x1fd6ea8	ref					+0x223080				address candidate only
+511989	global	char	0x1e06374	0x2029d54	BINARY_ONLY	0x2029d54	ref					+0x2239e0				address candidate only
+514110	global	struct64	0x1ebd280	0x35f11e0	BINARY_ONLY	0x35f11e0	ref					+0x1733f60				address candidate only
+514112	global	int32	0x1ebd708	0x35f11d0	BINARY_ONLY	0x35f11d0	ref					+0x1733ac8				address candidate only
+514141	global	DataHandler*	0x1ebe428	0x20f6320	TABLE_AND_BINARY_AGREE	0x20f6320	ref	0x20f6320	COMMONLIB_NG,SE_AE_CSV	0x20f6320		+0x237ef8			0x020F6320	included
+514145	global	BSResource__EntryDB_gs_T1_ge_*	0x1ebe448	0x20f6330	TABLE_AND_BINARY_AGREE	0x20f6330	ref	0x20f6330	SE_AE_CSV	0x20f6330		+0x237ee8			0x020F6330	included
+514167	global	BGSPackageDataBool*	0x1ebead0	0x20f69b0	TABLE_AND_BINARY_AGREE	0x20f69b0	ref	0x20f69b0	COMMONLIB_NG,SE_AE_CSV	0x20f69b0		+0x237ee0			0x020F69B0	included
+514178	global	MenuManager*	0x1ebeb20	0x20f6a00	TABLE_AND_BINARY_AGREE	0x20f6a00	ref	0x20f6a00	COMMONLIB_NG,SE_AE_CSV	0x20f6a00		+0x237ee0			0x020F6A00	included
+514351	global	int64	0x1ec3cb8	0x20fbb88	TABLE_AND_BINARY_AGREE	0x20fbb88	ref	0x20fbb88	COMMONLIB_NG,SE_AE_CSV	0x20fbb88		+0x237ed0			0x020FBB88	included
+514360	global	Mutex	0x1ec4150	0x20fc018	TABLE_AND_BINARY_AGREE	0x20fc018	ref	0x20fc018	COMMONLIB_NG,SE_AE_CSV	0x20fc018		+0x237ec8			0x020FC018	included
+514642	global	PlayerCamera*	0x2ec59b8	0x30fd7f8	TABLE_AND_BINARY_AGREE	0x30fd7f8	ref	0x30fd7f8	COMMONLIB_NG,SE_AE_CSV	0x30fd7f8		+0x237e40			0x030FD7F8	included
+514705	global	int64	0x2ec5bd0	0x30fda10	TABLE_AND_BINARY_AGREE	0x30fda10	ref	0x30fda10	COMMONLIB_NG,SE_AE_CSV	0x30fda10		+0x237e40			0x030FDA10	included
+514706	global	PlayerControls*	0x2ec5bd8	0x30fda18	TABLE_AND_BINARY_AGREE	0x30fda18	ref	0x30fda18	COMMONLIB_NG,SE_AE_CSV	0x30fda18		+0x237e40			0x030FDA18	included
+515124	global	MenuControls*	0x2f003f8	0x31380e8	TABLE_AND_BINARY_AGREE	0x31380e8	ref	0x31380e8	COMMONLIB_NG,SE_AE_CSV	0x31380e8		+0x237cf0			0x031380E8	included
+515446	global	CrossHairPickData*	0x2f011d0	0x3138ed0	TABLE_AND_BINARY_AGREE	0x3138ed0	ref	0x3138ed0	COMMONLIB_NG,SE_AE_CSV	0x3138ed0		+0x237d00			0x03138ED0	included
+516573	global	void*	0x2f257a0	0x35f11c8	TABLE_AND_BINARY_AGREE	0x35f11c8	ref	0x35f11c8	COMMONLIB_NG,SE_AE_CSV	0x35f11c8		+0x6cba28			0x035F11C8	included
+516574	global	int64	0x2f257a8	0x315cea0	TABLE_AND_BINARY_AGREE	0x315cea0	ref	0x315cea0	COMMONLIB_NG,SE_AE_CSV	0x315cea0		+0x2376f8			0x0315CEA0	included
+516923	global	TES*	0x2f26b20	0x31872c8	TABLE_AND_BINARY_AGREE	0x31872c8	ref	0x31872c8	COMMONLIB_NG,SE_AE_CSV	0x31872c8		+0x2607a8			0x031872C8	included
+516933	global	char	0x2f26b74	0x3187149	STATIC_CONFIRMED		UNRESOLVED: data without references or anchors				Matching global byte write at old 0x5B0FC6 and new 0x643BA7. Twenty-four aligned cross-references to the actual used byte at +2 agree on target 0x318714B.	+0x2605d5			0x03187149	included
+516943	global	Main*	0x2f26bf8	0x31872c0	TABLE_AND_BINARY_AGREE	0x31872c0	ref	0x31872c0	COMMONLIB_NG,SE_AE_CSV	0x31872c0		+0x2606c8			0x031872C0	included
+517014	global	PlayerCharacter*	0x2f26ef8	0x31874f8	TABLE_AND_BINARY_AGREE	0x31874f8	ref	0x31874f8	COMMONLIB_NG,SE_AE_CSV	0x31874f8		+0x260600			0x031874F8	included
+517043	global	void*	0x2f27140	0x3169190	TABLE_AND_BINARY_AGREE	0x3169190	ref	0x3169190	COMMONLIB_NG,SE_AE_CSV	0x3169190		+0x242050			0x03169190	included
+517228	global	void*	0x2f38978	0x31993a0	TABLE_AND_BINARY_AGREE	0x31993a0	ref	0x31993a0	COMMONLIB_NG,SE_AE_CSV	0x31993a0		+0x260a28			0x031993A0	included
+519283	global	int32	0x2f4bed4	0x31ac8e4	STATIC_CONFIRMED	0x31ac8e4	ref	0x31874f4,0x31ac8e4		0x31ac8e4	Eleven matching cross-references including the same BarterMenu routines and handle preparation. The imported CommonLib/AE table alternative has unrelated and more numerous references; the match is specific to the local executable.	+0x260a10			0x031AC8E4	included
+523673	global	INIPrefSettingCollection*	0x2f6ba48	0x31cc390	TABLE_AND_BINARY_AGREE	0x31cc390	ref-weak	0x31cc390	COMMONLIB_NG,SE_AE_CSV	0x31cc390		+0x260948			0x031CC390	included
+523909	global	int32	0x3012500	0x3272e80	TABLE_AND_BINARY_AGREE	0x3272e80	ref	0x3272e80	SE_AE_CSV	0x3272e80		+0x260980			0x03272E80	included
+524557	global	INISettingCollection*	0x301d758	0x327e0e0	TABLE_AND_BINARY_AGREE	0x327e0e0	ref-weak	0x327e0e0	COMMONLIB_NG,SE_AE_CSV	0x327e0e0		+0x260988			0x0327E0E0	included
+527999	global	int64	0x3233200	0x338c630	TABLE_AND_BINARY_AGREE	0x338c630	ref-weak	0x338c630	SE_AE_CSV	0x338c630		+0x159430			0x0338C630	included
